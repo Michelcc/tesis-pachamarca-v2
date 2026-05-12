@@ -1,30 +1,17 @@
-# Render.com - Blueprint con DOS servicios:
-#   1) agro-pachamarca-api      → backend FastAPI + Postgres
-#   2) agro-pachamarca-webapp   → frontend Node.js + Express + Pug + IA local
+# Render.com - Blueprint para Tesis Agro Pachamarca
+# Despliega SOLO el webapp Node.js + Express + Pug.
+# La IA (24 cultivos Sierra peruana, clima, alertas) corre LOCAL en Node.js,
+# por lo que NO se necesita backend FastAPI desplegado.
 #
-# Despliegue: ve a https://dashboard.render.com/blueprints → New Blueprint
-# y selecciona este repositorio.
+# Despliegue:
+#   1) Sube este repo a GitHub (ya hecho: Michelcc/tesis-pachamarca-v2)
+#   2) https://dashboard.render.com/select-repo?type=blueprint
+#   3) Selecciona "tesis-pachamarca-v2" -> Apply
+#   4) Espera ~5 min y recibe tu URL pública.
 
 services:
   - type: web
-    name: agro-pachamarca-api
-    runtime: docker
-    plan: free
-    dockerContext: ./backend
-    dockerfilePath: ./backend/Dockerfile
-    autoDeploy: true
-    envVars:
-      - key: JWT_SECRET
-        generateValue: true
-      - key: ACCESS_TOKEN_HOURS
-        value: "72"
-      - key: DATABASE_URL
-        fromDatabase:
-          name: agro-pachamarca-db
-          property: connectionString
-
-  - type: web
-    name: agro-pachamarca-webapp
+    name: agro-pachamarca-web
     runtime: node
     plan: free
     rootDir: webapp
@@ -35,13 +22,9 @@ services:
     envVars:
       - key: NODE_VERSION
         value: 22.11.0
-      - key: API_BASE_URL
-        value: https://agro-pachamarca-api.onrender.com
       - key: SESSION_SECRET
         generateValue: true
       - key: PORT
         value: "10000"
-
-databases:
-  - name: agro-pachamarca-db
-    plan: free
+      - key: PREFER_REMOTE_AI
+        value: "false"
