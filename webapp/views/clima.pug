@@ -1,0 +1,70 @@
+extends layout.pug
+
+block content
+  h1.h4.fw-bold Clima y alertas
+  p.text-muted Consulta el pronostico mock (7 dias) y evalua alertas.
+
+  .card.shadow-sm.border-0.mb-3
+    .card-body
+      form.row.g-2.align-items-end(method="POST" action="/clima/pronostico")
+        .col-md-4
+          label.form-label Latitud
+          input.form-control(type="text" name="lat" value=lat)
+        .col-md-4
+          label.form-label Longitud
+          input.form-control(type="text" name="lng" value=lng)
+        .col-md-4.d-grid
+          button.btn.btn-info.text-white(type="submit") Actualizar pronostico
+
+  if pronostico
+    .d-flex.align-items-center.gap-2.mb-2
+      if pronosticoSource === 'remote'
+        span.badge.bg-success Backend FastAPI
+      else
+        span.badge.bg-info.text-dark Motor IA local
+      .small.text-muted Fuente: #{pronostico.fuente}
+    .row.g-3.mb-4
+      each d in pronostico.dias
+        .col-md-6.col-lg-4
+          .card.h-100.shadow-sm.border-0
+            .card-body
+              h2.h6.fw-bold.mb-2= d.fecha
+              p.mb-1
+                | Min <strong>#{d.temp_min_c} °C</strong> | Max <strong>#{d.temp_max_c} °C</strong>
+              p.mb-1
+                | Lluvia <strong>#{(d.prob_precipitacion <= 1 ? d.prob_precipitacion * 100 : d.prob_precipitacion).toFixed(0)} %</strong>
+              p.text-muted.small.mb-0= d.descripcion
+
+    if pronostico.dias && pronostico.dias.length
+      - var hoy = pronostico.dias[0]
+      form.mb-4(method="POST" action="/clima/evaluar")
+        input(type="hidden" name="lat" value=pronostico.lat)
+        input(type="hidden" name="lng" value=pronostico.lng)
+        input(type="hidden" name="tmin" value=hoy.temp_min_c)
+        input(type="hidden" name="prob" value=hoy.prob_precipitacion)
+        button.btn.btn-warning.text-white(type="submit") Evaluar alertas (primer dia)
+
+  .d-flex.align-items-center.gap-2.mt-4.mb-2
+    h2.h5.fw-bold.mb-0 Historial de evaluaciones
+    if alertasSource === 'local'
+      span.badge.bg-info.text-dark Local
+  if !alertas || alertas.length === 0
+    p.text-muted Aun no hay evaluaciones. Pulsa "Evaluar alertas".
+  else
+    .row.g-3
+      each m, idx in alertas
+        - var raw = (m.alertas || [])
+        - var mensajes = raw.map(function(a){ return a && a.mensaje; }).filter(function(x){ return typeof x === 'string'; })
+        - var sug = sugeridosPorAlertas(mensajes)
+        .col-md-6
+          .card.shadow-sm.border-0.h-100
+            .card-body
+              p.mb-1
+                strong Nivel: #{m.nivel || '-'}
+                span.text-muted.small  · #{m.ts || ''}
+              p.mb-2= mensajes.join(' | ') || '(sin mensajes)'
+              if sug.length
+                form(method="POST" action="/clima/sugeridos")
+                  input(type="hidden" name="mensajes" value=mensajes.join('|'))
+                  button.btn.btn-sm.btn-outline-primary(type="submit")
+                    | Agregar #{sug.length} producto(s) sugerido(s)

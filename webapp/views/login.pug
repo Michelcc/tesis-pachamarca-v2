@@ -1,0 +1,49 @@
+extends layout.pug
+
+block content
+  .row.justify-content-center
+    .col-md-6.col-lg-5
+      .card.shadow-sm.border-0
+        .card-body.p-4
+          .text-center.mb-3
+            h1.h3.fw-bold.mb-1 Agro Pachamarca
+            p.text-muted.small.mb-0 Soporte a decisiones agricolas · Pachamarca, Huancavelica
+            p.text-muted.small Usuario de prueba: <code>agricultor</code> / <code>demo2026</code>
+
+          .alert.alert-light.border.small.text-muted.py-2.mb-3
+            strong Servidor:
+            |  #{apiUrl}
+
+          form(method="POST" action="/login")
+            .mb-3
+              label.form-label Usuario
+              input.form-control(type="text" name="username" value="agricultor" autocomplete="username" required)
+            .mb-3
+              label.form-label Contrasena
+              input.form-control(type="password" name="password" value="demo2026" autocomplete="current-password" required)
+
+            .accordion.mb-3#cfgServidor
+              .accordion-item
+                h2.accordion-header
+                  button.accordion-button.collapsed.py-2.small(type="button" data-bs-toggle="collapse" data-bs-target="#cfgBody")
+                    | Servidor personalizado (opcional)
+                #cfgBody.accordion-collapse.collapse(data-bs-parent="#cfgServidor")
+                  .accordion-body
+                    label.form-label.small URL del API
+                    input.form-control.form-control-sm.mb-2(type="url" name="apiUrl" placeholder="https://tu-api..." value=apiUrl)
+                    .text-muted.small
+                      | Por defecto: <code>#{defaultUrl}</code>
+
+            .d-grid.gap-2
+              button.btn.btn-success(type="submit") Entrar
+              button.btn.btn-outline-success(type="submit" formaction="/register") Crear cuenta
+
+          hr
+          .small.text-muted Configuracion rapida del servidor:
+          .d-flex.flex-wrap.gap-2.mt-2
+            form(method="POST" action="/api-url")
+              input(type="hidden" name="action" value="usb")
+              button.btn.btn-sm.btn-outline-secondary(type="submit") USB / 127.0.0.1
+            form(method="POST" action="/api-url")
+              input(type="hidden" name="action" value="reset")
+              button.btn.btn-sm.btn-outline-secondary(type="submit") Restaurar oficial

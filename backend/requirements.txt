@@ -1,0 +1,10 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+PyJWT==2.10.1
+# Version más nueva para compatibilidad con Python 3.14.
+SQLAlchemy==2.0.44
+# Driver PostgreSQL:
+# - Python < 3.13: psycopg2-binary (compatibilidad histórica)
+# - Python >= 3.13: psycopg[binary] (evita compilación local en Windows)
+psycopg2-binary==2.9.10; python_version < "3.13"
+psycopg[binary]==3.2.13; python_version >= "3.13"

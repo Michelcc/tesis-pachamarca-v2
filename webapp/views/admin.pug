@@ -1,0 +1,109 @@
+extends layout.pug
+
+block content
+  .d-flex.justify-content-between.align-items-center.mb-3
+    h1.h3.fw-bold.mb-0 Panel Administrador
+    a.btn.btn-outline-secondary(href="/admin") Refrescar
+
+  .row.g-3.mb-4
+    .col-md-4
+      .card.shadow-sm.border-0.h-100.bg-primary.text-white
+        .card-body
+          .small Usuarios registrados
+          .display-6.fw-bold= (stats && stats.usuarios_registrados != null) ? stats.usuarios_registrados : '-'
+    .col-md-4
+      .card.shadow-sm.border-0.h-100.bg-info.text-white
+        .card-body
+          .small Activos (#{(stats && stats.ventana_activos_min) || '?'} min)
+          .display-6.fw-bold= (stats && stats.activos_estimados != null) ? stats.activos_estimados : '-'
+    .col-md-4
+      .card.shadow-sm.border-0.h-100.bg-success.text-white
+        .card-body
+          .small Catalogo de productos
+          .display-6.fw-bold= catalog.length
+
+  .row.g-4
+    .col-lg-6
+      .card.shadow-sm.border-0.h-100
+        .card-body
+          h2.h5.fw-bold Gestion de usuarios
+          form.row.g-2.mb-2(method="POST" action="/admin/usuarios/crear")
+            .col-md-6
+              input.form-control(type="text" name="username" placeholder="Usuario" required)
+            .col-md-6
+              input.form-control(type="text" name="password" placeholder="Password" required)
+            .col-12
+              button.btn.btn-primary.btn-sm(type="submit") Crear usuario
+
+          form.row.g-2.mb-2(method="POST" action="/admin/usuarios/password")
+            .col-md-6
+              input.form-control(type="text" name="username" placeholder="Usuario" required)
+            .col-md-6
+              input.form-control(type="text" name="password" placeholder="Nuevo password" required)
+            .col-12
+              button.btn.btn-dark.btn-sm(type="submit") Cambiar password
+
+          form.row.g-2(method="POST" action="/admin/usuarios/eliminar"
+                       onsubmit="return confirm('¿Eliminar usuario?')")
+            .col-md-9
+              input.form-control(type="text" name="username" placeholder="Usuario" required)
+            .col-md-3
+              button.btn.btn-danger.btn-sm.w-100(type="submit") Eliminar
+
+          hr
+          p.small.text-muted.mb-1 Usuarios actuales (#{users.length}):
+          .d-flex.flex-wrap.gap-1
+            if users.length === 0
+              span.text-muted (ninguno)
+            else
+              each u in users
+                span.badge.bg-light.text-dark.border= u
+
+    .col-lg-6
+      .card.shadow-sm.border-0.h-100
+        .card-body
+          h2.h5.fw-bold Catalogo de productos
+          form.row.g-2.mb-3(method="POST" action="/admin/catalogo/agregar")
+            .col-md-6
+              input.form-control(type="text" name="nombre" placeholder="Nombre" required)
+            .col-md-6
+              input.form-control(type="text" name="categoria" placeholder="Categoria" value="Insumo")
+            .col-md-6
+              input.form-control(type="text" name="unidad" placeholder="Unidad" value="kg")
+            .col-md-6
+              input.form-control(type="number" step="0.01" min="0" name="precio" placeholder="Precio" value="0")
+            .col-12
+              button.btn.btn-primary.btn-sm(type="submit") Agregar al catalogo
+
+          .table-responsive(style="max-height: 260px; overflow-y: auto;")
+            table.table.table-sm.mb-0
+              thead.table-light
+                tr
+                  th Nombre
+                  th Categoria
+                  th Precio
+                  th Unidad
+              tbody
+                each p in catalog
+                  tr
+                    td= p.nombre
+                    td= p.categoria
+                    td= p.precio
+                    td= p.unidad
+
+  .card.shadow-sm.border-0.mt-4
+    .card-body
+      h2.h5.fw-bold Configuracion clima
+      - var tmin = (clima && clima.temp_min_critica != null) ? clima.temp_min_critica : '-'
+      - var plluv = (clima && clima.prob_lluvia_critica != null) ? clima.prob_lluvia_critica : '-'
+      p.small.text-muted.mb-2
+        | Critico: Tmin <code>#{tmin}</code> | Lluvia <code>#{plluv}</code>
+      form.row.g-2.align-items-end(method="POST" action="/admin/config-clima")
+        .col-md-4
+          label.form-label.small Temp. min critica (°C)
+          input.form-control(type="number" step="0.1" name="temp_min_critica" value=(clima && clima.temp_min_critica != null) ? clima.temp_min_critica : -2)
+        .col-md-4
+          label.form-label.small Prob. lluvia critica (0-1)
+          input.form-control(type="number" step="0.01" min="0" max="1" name="prob_lluvia_critica" value=(clima && clima.prob_lluvia_critica != null) ? clima.prob_lluvia_critica : 0.85)
+        .col-md-4.d-grid
+          button.btn.btn-dark(type="submit") Aplicar configuracion

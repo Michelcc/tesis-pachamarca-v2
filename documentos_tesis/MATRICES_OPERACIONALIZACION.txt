@@ -1,0 +1,41 @@
+================================================================================
+ORIGEN
+Matrices del plan de tesis «Sistema móvil inteligente… Pachamarca, 2026»
+(Universidad Continental). Numeración [n] = revisión «referencias_articulos_40.json».
+
+NOTA DUPLICADOS: [28]=[29]=[30] mismo trabajo; [32]–[40]≈[13] en plantillas.
+
+El Word generado incluye estas tablas con 5 columnas (Artículos dentro de la tabla).
+================================================================================
+
+TABLA 1 — VARIABLE INDEPENDIENTE (columna Variables fusionada verticalmente en Word)
+
+Variables | Dimensiones | Indicadores | Instrumentos | Artículos relacionados [n]
+----------|-------------|-------------|--------------|---------------------------
+Variable independiente: Aplicativo móvil inteligente | Interfaz amigable | Diseño intuitivo | Ficha de observación | [1][5][2]
+idem | Interfaz amigable | Lenguaje sencillo | Ficha de observación | [1][5][2]
+idem | Funcionalidades | Predicción de cultivos | Ficha de observación | [12][16][10][21][27][22][8]
+idem | Funcionalidades | Recomendaciones agrícolas | Ficha de observación | [12][10][14][3][11]
+idem | Funcionalidades | Alertas climáticas | Ficha de observación | [28][29][30][13][23][24]
+idem | Funcionalidades | Geolocalización | Ficha de observación | [31][9][18][20]
+idem | Experiencia del usuario | Eficiencia del aplicativo | Ficha de observación | [5][22][25]
+idem | Experiencia del usuario | Relevancia del contenido | Ficha de observación | [5][22][25]
+idem | Frecuencia de uso | Número de usos por semana | Registro | [26][17][25]
+idem | Frecuencia de uso | Duración de uso por sesión | Registro | [26][17][25]
+
+TABLA 2 — VARIABLE DEPENDIENTE (columna Variables fusionada verticalmente en Word)
+
+Variables | Dimensiones | Indicadores | Instrumentos | Artículos relacionados [n]
+----------|-------------|-------------|--------------|---------------------------
+Variable dependiente: Cultivos agrícolas | Productividad | Rendimiento de cultivos | Ficha de observación | [6][12][27][28]
+idem | Productividad | Incremento de producción | Registro | [6][12][27]
+idem | Productividad | Calidad del cultivo | Observación | [8][12][27]
+idem | Gestión de recursos | Uso eficiente del agua | Medición | [17][6][21]
+idem | Gestión de recursos | Uso de fertilizantes | Medición | [17][21][24]
+idem | Gestión de recursos | Optimización de insumos | Análisis | [17][21][24]
+idem | Predicción agrícola | Precisión de predicción | Prueba | [10][15][19][20][21][16][22][12]
+idem | Predicción agrícola | Anticipación climática | Registro | [28][10][20]
+idem | Predicción agrícola | Reducción de riesgos | Comparación | [28][13][23][24]
+idem | Toma de decisiones | Rapidez de decisión | Encuesta | [5][22][25]
+idem | Toma de decisiones | Precisión en decisiones | Encuesta | [5][22][12]
+idem | Toma de decisiones | Confianza en decisiones | Encuesta | [5][22][25]

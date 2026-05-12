@@ -1,0 +1,143 @@
+extends layout.pug
+
+block content
+  h1.h4.fw-bold Recomendación inteligente de cultivos
+  p.text-muted.small
+    | Motor IA agroecológico · 24 cultivos típicos de la Sierra peruana (Yunga · Quechua · Suni · Puna).
+
+  .card.shadow-sm.border-0.mb-4
+    .card-body
+      .d-flex.flex-wrap.gap-2.align-items-center.mb-3
+        button#btnUbicacion.btn.btn-outline-info(type="button")
+          | 📍 Usar mi ubicación actual (auto‑llenar)
+        .text-muted.small#ubicacionStatus
+
+      form#formRecomendacion.row.g-3(method="POST" action="/recomendacion/consultar")
+        .col-md-4
+          label.form-label Latitud
+          input.form-control(type="text" name="lat" value=form.lat required)
+        .col-md-4
+          label.form-label Longitud
+          input.form-control(type="text" name="lng" value=form.lng required)
+        .col-md-4
+          label.form-label Altitud (m s.n.m.)
+          input.form-control(type="text" name="altitud" value=form.altitud required)
+        .col-md-3
+          label.form-label Mes (1‑12)
+          input.form-control(type="number" min="1" max="12" name="mes" value=form.mes)
+        .col-md-3
+          label.form-label Precipitación mm/semana
+          input.form-control(type="text" name="precip" value=form.precip)
+        .col-md-3
+          label.form-label Temp. mín (°C)
+          input.form-control(type="text" name="tmin" value=form.tmin)
+        .col-md-3
+          label.form-label Temp. máx (°C)
+          input.form-control(type="text" name="tmax" value=form.tmax)
+        .col-md-3
+          label.form-label Top‑N recomendaciones
+          select.form-select(name="top")
+            option(value="3") Top 3
+            option(value="5" selected) Top 5
+            option(value="7") Top 7
+            option(value="10") Top 10 (todos)
+        .col-md-9.d-grid.align-items-end
+          button.btn.btn-success.btn-lg(type="submit")
+            | 🌱 Consultar recomendación IA
+
+  if resultado
+    .d-flex.align-items-center.flex-wrap.gap-2.mb-3
+      if source === 'remote'
+        span.badge.bg-success Backend FastAPI
+      else
+        span.badge.bg-info.text-dark Motor IA local (24 cultivos Sierra)
+      .small.text-muted Modelo: #{resultado.modelo}
+
+    - var resultados = resultado.top || resultado.top3 || []
+    if resultados.length === 0
+      .alert.alert-warning Ningún cultivo pasa el filtro de altitud para esa ubicación. Ajusta la altitud o coordenadas.
+    else
+      .row.g-3.mb-3
+        each t, idx in resultados
+          .col-md-6.col-lg-4
+            .card.shadow-sm.border-0.h-100(class=(idx === 0 ? 'border-success border-2' : ''))
+              .card-body
+                .d-flex.justify-content-between.align-items-start.mb-2
+                  div
+                    .text-muted.small Rank ##{t.rank}
+                    h2.h5.fw-bold.mb-1
+                      if t.emoji
+                        | #{t.emoji}&nbsp;
+                      = t.cultivo
+                    if t.grupo
+                      span.badge.bg-light.text-dark.border.small= t.grupo
+                  .text-end
+                    .small.text-muted Prob.
+                    .h4.fw-bold.text-success.mb-0
+                      = (Number(t.probabilidad) * 100).toFixed(1) + ' %'
+                .progress(style="height: 6px;")
+                  .progress-bar.bg-success(role="progressbar" style="width: " + (Number(t.probabilidad) * 100) + "%")
+                if t.notas
+                  p.small.text-muted.mt-2.mb-0= t.notas
+                if t.altitud_ideal_msnm
+                  .text-muted.small.mt-1 Altitud ideal: #{t.altitud_ideal_msnm} m s.n.m.
+                form.mt-3(method="POST" action="/recomendacion/sugeridos")
+                  input(type="hidden" name="cultivo" value=t.cultivo)
+                  button.btn.btn-sm.btn-outline-primary.w-100(type="submit")
+                    | + Agregar productos sugeridos
+
+block scripts
+  script.
+    (function () {
+      const btn = document.getElementById('btnUbicacion');
+      const status = document.getElementById('ubicacionStatus');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        if (!navigator.geolocation) {
+          status.textContent = 'Tu navegador no soporta geolocalización.';
+          status.className = 'text-danger small';
+          return;
+        }
+        btn.disabled = true;
+        const origText = btn.textContent;
+        btn.textContent = 'Obteniendo ubicación...';
+        status.textContent = 'Solicitando permiso GPS...';
+        status.className = 'text-muted small';
+        navigator.geolocation.getCurrentPosition(
+          async function (pos) {
+            const { latitude, longitude, accuracy } = pos.coords;
+            status.textContent = 'GPS: ' + latitude.toFixed(5) + ', ' + longitude.toFixed(5) + ' (±' + Math.round(accuracy) + ' m). Consultando altitud y clima...';
+            try {
+              const resp = await fetch('/recomendacion/auto?lat=' + latitude + '&lng=' + longitude);
+              if (!resp.ok) throw new Error('HTTP ' + resp.status);
+              const data = await resp.json();
+              document.querySelector('input[name="lat"]').value = Number(data.lat).toFixed(5);
+              document.querySelector('input[name="lng"]').value = Number(data.lng).toFixed(5);
+              document.querySelector('input[name="altitud"]').value = data.altitud_msnm;
+              document.querySelector('input[name="mes"]').value = data.mes;
+              document.querySelector('input[name="tmin"]').value = data.temp_min_c;
+              document.querySelector('input[name="tmax"]').value = data.temp_max_c;
+              document.querySelector('input[name="precip"]').value = data.precipitacion_mm_semana;
+              status.innerHTML = '✓ Ubicación cargada · Altitud <strong>' + data.altitud_msnm + ' m s.n.m.</strong> (' + data.fuente_altitud + ') · T° mín <strong>' + data.temp_min_c + ' °C</strong> · Lluvia ~<strong>' + data.precipitacion_mm_semana + ' mm/sem</strong>';
+              status.className = 'text-success small';
+              btn.textContent = '✓ Ubicación cargada';
+              btn.classList.replace('btn-outline-info', 'btn-info');
+              btn.classList.add('text-white');
+            } catch (e) {
+              status.textContent = 'Error consultando servicios: ' + e.message;
+              status.className = 'text-danger small';
+              btn.disabled = false;
+              btn.textContent = origText;
+            }
+          },
+          function (err) {
+            const errores = { 1: 'Permiso denegado', 2: 'Ubicación no disponible', 3: 'Timeout GPS' };
+            status.textContent = 'Error GPS: ' + (errores[err.code] || err.message);
+            status.className = 'text-danger small';
+            btn.disabled = false;
+            btn.textContent = origText;
+          },
+          { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
+        );
+      });
+    })();

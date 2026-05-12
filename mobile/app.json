@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Agro Pachamarca",
+    "slug": "agro-pachamarca",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "agropachamarca",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "android": {
+      "package": "com.pachamarca.agro"
+    },
+    "ios": {
+      "bundleIdentifier": "com.pachamarca.agro"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+extends layout.pug
+
+block content
+  .d-flex.justify-content-between.align-items-center.mb-3
+    div
+      h1.h4.fw-bold.mb-0 #{items.length} parcela(s) local
+      p.text-muted.small.mb-0 Naranja = pendiente de subir al servidor
+    .d-flex.gap-2
+      form(method="POST" action="/parcelas/sincronizar")
+        button.btn.btn-info.text-white(type="submit") Sincronizar outbox
+      a.btn.btn-primary(href="/parcelas/nueva") Nueva parcela
+
+  .card.shadow-sm.border-0.mb-3
+    .card-body.p-2
+      #map(style="height: 360px; border-radius: 8px;")
+
+  .row.g-3
+    if items.length === 0
+      .col-12
+        .alert.alert-light.border.text-center
+          | Aun no hay parcelas locales. Crea una con el boton "Nueva parcela".
+    each p in items
+      .col-md-6.col-lg-4
+        .card.shadow-sm.border-0.h-100
+          .card-body
+            .d-flex.justify-content-between.align-items-start
+              h2.h6.fw-bold.mb-1= p.nombre
+              if p.pendiente_sincronizar
+                span.badge.bg-warning.text-dark Pendiente
+              else
+                span.badge.bg-success Sincronizado
+            p.small.mb-1 #{p.lat.toFixed(5)}, #{p.lng.toFixed(5)}
+            if p.altitud_msnm
+              p.small.text-muted.mb-1 Altitud: #{p.altitud_msnm} m s.n.m.
+            if p.cultivo_actual
+              p.small.text-muted.mb-0 Cultivo: #{p.cultivo_actual}
+
+block scripts
+  script.
+    (function () {
+      const items = !{JSON.stringify(items.map(p => ({ id: p.id, nombre: p.nombre, lat: p.lat, lng: p.lng, pendiente: !!p.pendiente_sincronizar })))};
+      const centro = !{JSON.stringify(centro)};
+      const map = L.map('map').setView([centro.lat, centro.lng], 11);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+      }).addTo(map);
+
+      function pinIcon(color) {
+        return L.divIcon({
+          className: '',
+          html: '<div style="background:' + color + ';width:18px;height:18px;border-radius:50%;border:2px solid white;box-shadow:0 0 4px rgba(0,0,0,.3);"></div>',
+          iconSize: [18, 18],
+          iconAnchor: [9, 9]
+        });
+      }
+
+      if (items.length > 0) {
+        const bounds = [];
+        items.forEach(function (p) {
+          const color = p.pendiente ? '#f97316' : '#22c55e';
+          L.marker([p.lat, p.lng], { icon: pinIcon(color) })
+            .addTo(map)
+            .bindPopup('<strong>' + p.nombre + '</strong><br>' + p.lat.toFixed(5) + ', ' + p.lng.toFixed(5));
+          bounds.push([p.lat, p.lng]);
+        });
+        map.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
+      }
+
+      map.on('click', function (e) {
+        const url = '/parcelas/nueva?lat=' + e.latlng.lat.toFixed(6) + '&lng=' + e.latlng.lng.toFixed(6);
+        L.popup()
+          .setLatLng(e.latlng)
+          .setContent('<a class="btn btn-sm btn-primary" href="' + url + '">Crear parcela aqui</a>')
+          .openOn(map);
+      });
+    })();

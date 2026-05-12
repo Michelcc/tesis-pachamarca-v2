@@ -1,0 +1,37 @@
+# API + PostgreSQL/PostGIS (desarrollo).
+# Uso:  docker compose -f infra/docker-compose.yml up --build
+# API:  http://localhost:8000/docs
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: agro
+      POSTGRES_PASSWORD: agro
+      POSTGRES_DB: agropachamarca
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_agro:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agro -d agropachamarca"]
+      interval: 4s
+      timeout: 5s
+      retries: 12
+
+  api:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - JWT_SECRET=${JWT_SECRET:-dev-secret-cambiar-en-produccion-agro-pachamarca}
+      - ACCESS_TOKEN_HOURS=72
+      - DATABASE_URL=postgresql+psycopg2://agro:agro@db:5432/agropachamarca
+
+volumes:
+  pgdata_agro:

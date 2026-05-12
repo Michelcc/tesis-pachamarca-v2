@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+.pub-cache/
+
+# Webapp local
+webapp/.env
+webapp/data/local.db
+webapp/data/local.db-*
+webapp/data/*.sqlite*
+
+# Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+*.iml
+.idea/
+
+# Office temp
+~$*.docx
+~$*.doc
+~$*.xlsx
+.~lock.*
+
+# Datos pesados
+data/raw/
+data/external/
+*.csv.gz
+*.parquet
+
+# Modelos
+ml/artifacts/*.pkl
+ml/artifacts/*.h5
+ml/artifacts/*.pb
+ml/artifacts/*.onnx
+
+# IDE
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Build
+*.docx.tmp
+output/.cache/

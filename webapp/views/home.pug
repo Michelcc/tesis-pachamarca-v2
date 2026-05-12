@@ -1,0 +1,29 @@
+extends layout.pug
+
+block content
+  .row.g-4
+    .col-12
+      h1.h3.fw-bold.mb-1 Agro Pachamarca
+      p.text-muted Soporte a decisiones agricolas para Pachamarca, Huancavelica.
+
+    .col-md-6
+      .card.shadow-sm.border-0.h-100
+        .card-body
+          h2.h6.fw-bold Estado del servidor
+          if source === 'remote'
+            .badge.bg-success.mb-2 Conectado al backend FastAPI
+          else
+            .badge.bg-warning.text-dark.mb-2 Motor IA LOCAL activo (offline)
+          p.mb-0= health
+          p.text-muted.small.mb-0
+            | URL configurada: <code>#{apiBaseUrl}</code>
+
+    .col-md-6
+      .card.shadow-sm.border-0.h-100
+        .card-body
+          h2.h6.fw-bold Modulos del sistema
+          .d-grid.gap-2
+            a.btn.btn-outline-primary(href="/parcelas") Parcelas (mapa + SQLite local + outbox)
+            a.btn.btn-outline-info(href="/clima") Clima y alertas
+            a.btn.btn-outline-success(href="/recomendacion") Recomendacion de cultivo (ML)
+            a.btn.btn-outline-warning(href="/productos") Productos

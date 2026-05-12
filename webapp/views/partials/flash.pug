@@ -1,0 +1,15 @@
+if flash.success && flash.success.length
+  each msg in flash.success
+    .alert.alert-success.alert-dismissible.fade.show(role="alert")
+      = msg
+      button.btn-close(type="button" data-bs-dismiss="alert" aria-label="Cerrar")
+if flash.error && flash.error.length
+  each msg in flash.error
+    .alert.alert-danger.alert-dismissible.fade.show(role="alert")
+      = msg
+      button.btn-close(type="button" data-bs-dismiss="alert" aria-label="Cerrar")
+if flash.info && flash.info.length
+  each msg in flash.info
+    .alert.alert-info.alert-dismissible.fade.show(role="alert")
+      = msg
+      button.btn-close(type="button" data-bs-dismiss="alert" aria-label="Cerrar")

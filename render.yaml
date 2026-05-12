@@ -1,0 +1,47 @@
+# Render.com - Blueprint con DOS servicios:
+#   1) agro-pachamarca-api      → backend FastAPI + Postgres
+#   2) agro-pachamarca-webapp   → frontend Node.js + Express + Pug + IA local
+#
+# Despliegue: ve a https://dashboard.render.com/blueprints → New Blueprint
+# y selecciona este repositorio.
+
+services:
+  - type: web
+    name: agro-pachamarca-api
+    runtime: docker
+    plan: free
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    autoDeploy: true
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ACCESS_TOKEN_HOURS
+        value: "72"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: agro-pachamarca-db
+          property: connectionString
+
+  - type: web
+    name: agro-pachamarca-webapp
+    runtime: node
+    plan: free
+    rootDir: webapp
+    buildCommand: npm install
+    startCommand: node app.js
+    healthCheckPath: /login
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22.11.0
+      - key: API_BASE_URL
+        value: https://agro-pachamarca-api.onrender.com
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: PORT
+        value: "10000"
+
+databases:
+  - name: agro-pachamarca-db
+    plan: free

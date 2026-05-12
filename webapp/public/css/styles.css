@@ -1,0 +1,31 @@
+/* Estilos personalizados Agro Pachamarca - capa sobre Bootstrap 5. */
+
+:root {
+  --apm-verde: #198754;
+  --apm-tierra: #6f4e37;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.navbar.bg-success {
+  background-color: var(--apm-verde) !important;
+}
+
+.card {
+  border-radius: 10px;
+}
+
+#map {
+  z-index: 1;
+}
+
+.display-6 {
+  font-weight: 700;
+}
+
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+}

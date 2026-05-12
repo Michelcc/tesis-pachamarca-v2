@@ -1,0 +1,64 @@
+extends layout.pug
+
+block content
+  .d-flex.justify-content-between.align-items-center.mb-3
+    h1.h4.fw-bold.mb-0 Productos (#{items.length})
+    button.btn.btn-primary(type="button" data-bs-toggle="modal" data-bs-target="#modalNuevo") Nuevo producto
+
+  if items.length === 0
+    .alert.alert-light.border.text-center
+      | Aun no tienes productos. Agrega el primero con "Nuevo producto".
+  else
+    .table-responsive.card.shadow-sm.border-0
+      table.table.mb-0
+        thead.table-light
+          tr
+            th(scope="col") Disponible
+            th(scope="col") Nombre
+            th(scope="col") Categoria
+            th(scope="col") Stock
+            th(scope="col") Precio (S/)
+        tbody
+          each p in items
+            tr
+              td
+                form.d-inline(method="POST" action="/productos/" + p.id + "/toggle")
+                  input(type="hidden" name="disponible" value=(p.disponible ? "0" : "1"))
+                  if p.disponible
+                    button.btn.btn-sm.btn-success(type="submit") Si
+                  else
+                    button.btn.btn-sm.btn-outline-secondary(type="submit") No
+              td
+                .fw-bold= p.nombre
+              td= p.categoria
+              td #{p.stock} #{p.unidad}
+              td #{Number(p.precio).toFixed(2)}
+
+  #modalNuevo.modal.fade(tabindex="-1")
+    .modal-dialog
+      .modal-content
+        form(method="POST" action="/productos/nuevo")
+          .modal-header
+            h5.modal-title Nuevo producto
+            button.btn-close(type="button" data-bs-dismiss="modal")
+          .modal-body
+            .mb-2
+              label.form-label Nombre
+              input.form-control(type="text" name="nombre" required)
+            .row.g-2
+              .col-md-6.mb-2
+                label.form-label Categoria
+                input.form-control(type="text" name="categoria" value="Insumo")
+              .col-md-6.mb-2
+                label.form-label Unidad
+                input.form-control(type="text" name="unidad" value="kg")
+            .row.g-2
+              .col-md-6.mb-2
+                label.form-label Precio (S/)
+                input.form-control(type="number" step="0.01" min="0" name="precio" value="0")
+              .col-md-6.mb-2
+                label.form-label Stock
+                input.form-control(type="number" step="0.01" min="0" name="stock" value="0")
+          .modal-footer
+            button.btn.btn-outline-secondary(type="button" data-bs-dismiss="modal") Cancelar
+            button.btn.btn-primary(type="submit") Guardar

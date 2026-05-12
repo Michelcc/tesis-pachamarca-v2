@@ -1,0 +1,3 @@
+# Generación del anteproyecto .docx (Universidad Continental)
+python-docx>=1.1.0
+Pillow>=10.0.0

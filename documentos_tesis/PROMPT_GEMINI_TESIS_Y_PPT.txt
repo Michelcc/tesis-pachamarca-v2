@@ -1,0 +1,118 @@
+================================================================================
+PROMPT PARA GEMINI (o cualquier IA) — TESIS COMPLETA + TABLAS + VARIAS PPT
+Copiar desde la línea "ROL" hasta el final.
+================================================================================
+
+ROL
+Eres un asistente académico experto en ingeniería de sistemas, redacción de tesis de pregrado en español (Perú), norma UNE-ISO 690:2013 en sistema NUMÉRICO [1], [2], … y diseño de presentaciones PowerPoint para sustentación.
+
+CONTEXTO DEL PROYECTO
+- Título del trabajo: «Sistema móvil inteligente basado en Machine Learning y geolocalización para la predicción de cultivos y generación de alertas tempranas ante riesgos climáticos como soporte a la toma de decisiones agrícolas en zonas rurales del distrito de Pachamarca, Huancavelica – 2026».
+- Autores: Ccente Quispe Michel Frederik; Salazar Espinoza Gimena.
+- Asesor: Maglioni Arana Caparachin.
+- Institución: Universidad Continental — Facultad de Ingeniería — E.A.P. Ingeniería de Sistemas e Informática. Huancayo – Perú, 2026.
+- Ámbito técnico (para coherencia del Cap. de diseño): app móvil Flutter; backend FastAPI (JWT, parcelas, clima, predicción de cultivo, alertas); ML en Python con posible exportación ONNX; Docker opcional; metodología referencial ASITDD alineada a buenas prácticas (OWASP, NIST SSDF, ISO/IEC 25010).
+
+PROBLEMA, OBJETIVOS E HIPÓTESIS (USAR COMO EJE, NO CAMBIAR EL SENTIDO)
+- Problema general: ¿De qué manera un sistema móvil inteligente basado en Machine Learning y geolocalización influye en la predicción del cultivo óptimo y la generación de alertas tempranas como soporte a la toma de decisiones agrícolas mediante el análisis de datos climáticos en zonas rurales del distrito de Pachamarca, Huancavelica?
+- Específicos: (1) influencia de variables climáticas; (2) ML para predicción de cultivo; (3) geolocalización para personalizar recomendaciones; (4) alertas tempranas para reducir riesgos.
+- Objetivo general y específicos: alineados literalmente con el plan de tesis anterior.
+- Hipótesis general y específicas: coherentes con lo anterior.
+- Variables: VI = aplicativo móvil inteligente; intermedia = modelo predictivo; VD = optimización de cultivos / mejora de decisiones.
+
+DELIMITACIONES
+- Espacial: distrito Pachamarca, Huancavelica.
+- Temporal: 2026.
+- Conceptual: ML + geolocalización; sin depender de deep learning pesado solo en el teléfono si no es necesario para la narrativa.
+
+CITACIÓN Y BIBLIOGRAFÍA
+- Sistema: UNE-ISO 690:2013, formato NUMÉRICO. En el texto usar [n]. Al final de cada capítulo o al final del documento, lista de referencias en el MISMO orden numérico.
+- Incluir al menos 40 referencias principales tipo artículo científico/revista (puedes proponer títulos reales verificables o marcar con [REVISAR DOI] donde falte verificación).
+- Referencias complementarias [41] en adelante: ISO 25010, ISO 9001, ISO 27001, NIST SSDF, OWASP Top 10, NIST Zero Trust, FAO, etc., según encaje.
+
+TABLAS Y MATRICES (OBLIGATORIO EN TEXTO)
+Debes insertar en Word (describe cada tabla en Markdown con filas/columnas claras para que yo la pase a Word) o en formato tabla las siguientes piezas como mínimo:
+1) Matriz de operacionalización de la variable independiente (dimensiones: procesamiento de datos, algoritmos ML, predicción, geolocalización, sistema de alertas) con columnas: Dimensión | Indicador | Instrumento | Escala.
+2) Matriz de operacionalización de la variable dependiente (rendimiento, eficiencia, toma de decisiones, optimización) con las mismas columnas.
+3) Matriz de consistencia general: Problema general | Objetivo general | Hipótesis general | Variable independiente | Variable dependiente.
+4) Matriz de consistencia específica: por cada problema específico, objetivo, hipótesis, variable y dimensión (4 filas mínimo).
+5) Tabla comparativa breve del estado del arte (autor/año/técnica/variables/resultados/limitaciones) con al menos 6 filas.
+6) Cronograma en tabla (meses vs actividades).
+7) Presupuesto en tabla (concepto | cantidad | costo unitario S/ | costo total S/) con total mínimo razonable para tesis (≥ S/ 10 000) incluyendo ítems explícitos: capacitación en IA/herramientas, uso de APIs/servicios de IA si aplica, equipamiento, internet, bibliografía, viáticos de campo si aplica.
+
+ESTRUCTURA DEL INFORME / TESIS (TODOS LOS CAPÍTULOS)
+Genera el contenido completo en español académico, con subsecciones numeradas, así:
+
+CAPÍTULO I — PLANTEAMIENTO DEL ESTUDIO
+1.1 Planteamiento y formulación del problema (1.1.1 planteamiento, 1.1.2 formulación con problema general y específicos).
+1.2 Objetivos (general y específicos).
+1.3 Justificación e importancia (práctica, teórica, metodológica; importancia).
+1.4 Delimitación (espacial, temporal, conceptual/financiera si aplica).
+1.5 Hipótesis y variables (general, específicas, identificación de variables; referencia a matrices en anexo o insertadas aquí).
+
+CAPÍTULO II — MARCO TEÓRICO Y ESTADO DEL ARTE
+2.1 Antecedentes (nacionales e internacionales, con citas).
+2.2 Bases teóricas (aplicativo móvil inteligente; ML en agricultura; agricultura inteligente / datos climáticos; geolocalización; alertas tempranas; breve mención a deep learning solo como contexto).
+2.3 Definiciones conceptuales (definir: ML, geolocalización, alerta temprana, agricultor, cultivo óptimo, variable climática, etc.).
+2.4 Estado del arte y brecha (tabla comparativa + discusión).
+2.5 Síntesis y aporte de la investigación.
+
+CAPÍTULO III — METODOLOGÍA
+3.1 Método, tipo y alcance (enfoque cuantitativo; tipo aplicada; nivel explicativo; alcance).
+3.2 Diseño de investigación (pretest–postest; descripción de escenarios).
+3.3 Población y muestra (criterios, muestreo, tamaño orientativo).
+3.4 Técnicas e instrumentos de recolección.
+3.5 Técnicas y procedimiento de análisis de datos (métricas ML, estadística descriptiva/inferencial si aplica).
+3.6 Aspectos éticos.
+3.7 Validez y confiabilidad (amenazas a la validez).
+
+CAPÍTULO IV — DISEÑO DEL SISTEMA Y ASPECTOS ADMINISTRATIVOS (o dividir en IV sistema + V admin si prefieres, pero entrega TODO)
+4.1 Requisitos funcionales y no funcionales.
+4.2 Arquitectura lógica y física (diagrama en DESCRIPCIÓN textual + pasos para dibujarlo en Draw.io).
+4.3 Base de datos y API (endpoints principales en tabla: método | ruta | descripción).
+4.4 Módulo ML (datos, features, entrenamiento, validación, despliegue).
+4.5 App móvil (flujos de pantalla, permisos GPS, offline si aplica).
+4.6 Seguridad y pruebas (referencia OWASP/NIST/ISO).
+4.7 Cronograma y presupuesto (tablas).
+4.8 «Exposición del plan de tesis» y «Demostración del avance» (narrativa para sustentación: qué mostrar en vivo).
+
+CAPÍTULO V — RESULTADOS Y DISCUSIÓN (plantilla si no hay datos finales)
+5.1 Presentación de resultados (espacio para tablas de métricas, matrices de confusión descritas).
+5.2 Discusión frente al marco teórico y estado del arte [con citas].
+5.3 Contraste con hipótesis.
+
+CONCLUSIONES Y RECOMENDACIONES (separadas)
+REFERENCIAS BIBLIOGRÁFICAS (lista numerada [1]…[n] en ISO 690).
+ANEXOS (listado + contenido mínimo: instrumento, consentimiento informado, manual de usuario esquemático).
+
+SALIDA ESPERADA (FORMATO DE RESPUESTA)
+1) Entrega PRIMERO un «Índice general» del documento.
+2) Luego cada capítulo en orden, con profundidad de al menos varias páginas por capítulo (texto denso, no solo esquemas), citando en casi cada apartado con [n].
+3) Incluye TODAS las tablas solicitadas como tablas Markdown.
+4) Al final, lista completa de referencias numeradas.
+
+================================================================================
+PARTE 2 — POWERPOINT PARA GEMINI (VARIAS PRESENTACIONES, MUY ESPECÍFICAS)
+================================================================================
+
+Además del texto de tesis, genera el GUIÓN DETALLADO de VARIAS presentaciones PowerPoint separadas (no mezclar temas). Para cada una indica: título de la PPT, público, duración sugerida, número de diapositivas, y POR CADA DIAPOSITIVA: título corto, viñetas (máx. 5), notas del presentador (30–60 segundos de lo que diré), y si lleva figura («insertar: diagrama de arquitectura», «insertar: captura app login», etc.).
+
+PPT-A — «Elevator pitch» (3 min, 6–8 láminas): solo problema, solución en una frase, demo en 1 flujo, agradecimiento.
+
+PPT-B — «Marco y estado del arte» (12–15 min, 18–22 láminas): contexto Perú/Huancavelica, mapa conceptual, tabla comparativa del estado del arte, brecha, aporte; muchas citas [n] en el guion.
+
+PPT-C — «Metodología y ética» (10 min, 14–16 láminas): enfoque, diseño, población/muestra, instrumentos, análisis, ética, limitaciones.
+
+PPT-D — «Ingeniería del software y arquitectura» (15 min, 22–28 láminas): requisitos, casos de uso, arquitectura capa por capa, seguridad OWASP/NIST, pruebas, roadmap.
+
+PPT-E — «Demo guiada» (8 min, 10–14 láminas): guion paso a paso (login → parcela → clima → alerta → recomendación de cultivo), qué decir en cada pantalla, riesgos si falla internet.
+
+PPT-F — «Resultados, conclusiones y preguntas» (10 min, 12–16 láminas): KPIs, discusión vs hipótesis, conclusiones, recomendaciones, slide final «Gracias / preguntas».
+
+RESTRICCIONES DE ESTILO
+- Español académico claro; evitar redundancia vacía; no inventar datos empíricos con cifras exactas sin etiquetar como «ejemplo ilustrativo» o «proyección».
+- No uses plantillas genéricas sin contenido: cada viñeta debe ser verificable o marcada como propuesta.
+- Mantén coherencia con el stack Flutter + FastAPI + ML descrito arriba.
+
+FIN DEL PROMPT
+================================================================================

@@ -1,0 +1,23 @@
+# Render.com - Despliegue 1-click
+# Sube este repositorio a GitHub, ve a https://dashboard.render.com/blueprints
+# y selecciona "New Blueprint" apuntando a este archivo.
+
+services:
+  - type: web
+    name: agro-pachamarca-webapp
+    runtime: node
+    region: oregon
+    plan: free
+    rootDir: webapp
+    buildCommand: npm install
+    startCommand: node app.js
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_VERSION
+        value: 22.11.0
+      - key: API_BASE_URL
+        value: https://agro-pachamarca-api.onrender.com
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: PORT
+        value: 10000

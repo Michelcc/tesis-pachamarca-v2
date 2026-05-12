@@ -1,0 +1,14 @@
+extends layout.pug
+
+block content
+  .row.justify-content-center
+    .col-md-7
+      .card.shadow-sm.border-danger
+        .card-body.p-4
+          h1.h4.text-danger.fw-bold= titulo
+          p.mb-2= mensaje
+          if detalle
+            details
+              summary.small.text-muted Ver detalle
+              pre.small.bg-light.p-2.rounded.mt-2= detalle
+          a.btn.btn-outline-secondary.mt-3(href="javascript:history.back()") Volver
